@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkpoint – Games</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <div class="top-of-header">
+          <div class="name">
+            <img src="logo.png" alt="Checkpoint logo - a shield with a checkmark in the center">
+            <span>Checkpoint</span>
+          </div>
+          <button id="login" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+        </div>
+
+        <!-- Responsive navigation, burger menu + dropdown -->
+        <nav class="NavBar" aria-label="Primary">
+          <button
+            class="burger"
+            id="navToggle"
+            type="button"
+            aria-controls="navMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="burger-bars" aria-hidden="true"></span>
+          </button>
+
+          <div class="nav-links" id="navMenu">
+            <a href="reviews.html">Home</a>
+            <div class="nav-item games-item">
+              <!-- Mobile version of dropdown -->
+              <div class="mobile-only">
+                <a class="nav-link" href="browse.html">Games</a>
+                <div class="genre-list">
+                  <a href="action.html">Xbox</a>
+                  <a href="rpg.html">PS5</a>
+                  <a href="shooter.html">PC</a>
+                </div>
+              </div>
+
+              <!-- Desktop dropdown uses Bootstrap and ARIA so keyboard users can operate it -->
+              <div class="dropdown desktop-only">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  id="gamesDropdown"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  style="color:#fff; font-weight:bold; font-size:20px; text-decoration:none;"
+                >
+                  Games
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="gamesDropdown">
+                  <li><a class="dropdown-item" href="browse.html">Browse</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="action.html">Xbox</a></li>
+                  <li><a class="dropdown-item" href="rpg.html">PS5</a></li>
+                  <li><a class="dropdown-item" href="shooter.html">PC</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <a href="news.html">News</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <input type="text" id="search" placeholder="Search...">
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Horizontal card slider – uses JavaScript to shift left/right by the arrow buttons -->
+      <div class="slider-container">
+        <h1>Recently released</h1>
+        <button class="arrow-btn left" aria-label="Scroll left">&#8249;</button>
+        <div class="slider">
+          <button class="card p-0 text-start" data-game="hades-2">
+            <img src="hades2.webp" alt="Hades 2 game cover art - a character casting magic with a sword being watched by a large figure behind them">
+            <div class="text-center mt-2">Hades 2</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="blue-prince">
+            <img src="blueprince.jpg" alt="Blue Prince game cover art - character walking through many doors">
+            <div class="text-center mt-2">Blue Prince</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="silksong">
+            <img src="silksong.avif" alt="Hollow Knight: Silksong game cover art - hornet (a bug) holding a nail">
+            <div class="text-center mt-2">Hollow Knight: Silksong</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="kcd2">
+            <img src="KCD2.avif" alt="Kingdom Come Deliverance 2 game cover art - medieval knight holding a sword with a war going on behind him">
+            <div class="text-center mt-2">Kingdom Come: Deliverance II</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="monster-hunter-wilds">
+            <img src="MHW.webp" alt="Monster Hunter Wilds game cover art - hunter on a dinosaur-like creature looking into the distance">
+            <div class="text-center mt-2">Monster Hunter Wilds</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="digimon-story-time-stranger">
+            <img src="digimon.webp" alt="Digimon Story Time Stranger game cover art - a group of digimon characters in a vibrant landscape">
+            <div class="text-center mt-2">Digimon Story Time Stranger</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="split-fiction">
+            <img src="split-fiction.webp" alt="split fiction game cover art - two characters jumping into different worlds">
+            <div class="text-center mt-2">Split Fiction</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="powerwash-simulator-2">
+            <img src="powerwash.webp" alt="PowerWash Simulator 2 game cover art - a character holding a power washer stood infront of a before and after of a house">
+            <div class="text-center mt-2">PowerWash Simulator 2</div>
+          </button>
+        </div>
+        <button class="arrow-btn right" aria-label="Scroll right">&#8250;</button>
+      </div>
+
+      <!-- trending slider -->
+      <div class="slider-container">
+        <h1>Trending</h1>
+        <button class="arrow-btn left" aria-label="Scroll left">&#8249;</button>
+        <div class="slider">
+          <button class="card p-0 text-start" data-game="battlefield6">
+            <img src="Battlefield6.webp" alt="Battlefield 6 game cover art - a group of soldier in combat holding weapons">
+            <div class="text-center mt-2">Battlefield 6</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="ghost-of-yotei">
+            <img src="ghost-of-yotei.avif" alt="ghost of yotei game cover art - a mysterious figure riding a horse standing on a ledge looking at a mountain in a foggy landscape">
+            <div class="text-center mt-2">Ghost of Yotei</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="rematch">
+            <img src="Rematch.webp" alt="rematch game cover art - two characters competing for the football">
+            <div class="text-center mt-2">Rematch</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="hades-2">
+            <img src="hades2.webp" alt="hades 2 game cover art- a character casting magic with a sword being watched by a large figure behind them">
+            <div class="text-center mt-2">Hades 2</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="split-fiction">
+            <img src="split-fiction.webp" alt="split fiction game cover art - two characters jumping into different worlds">
+            <div class="text-center mt-2">Split Fiction</div>
+          </button>
+        </div>
+        <button class="arrow-btn right" aria-label="Scroll right">&#8250;</button>
+      </div>
+
+      <!-- top rated slider -->
+      <div class="slider-container">
+        <h1>Top Rated</h1>
+        <button class="arrow-btn left" aria-label="Scroll left">&#8249;</button>
+        <div class="slider">
+          <button class="card p-0 text-start" data-game="hades-2">
+            <img src="hades2.webp" alt="hades 2 game cover art- a character casting magic with a sword being watched by a large figure behind them">
+            <div class="text-center mt-2">Hades 2</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="silksong">
+            <img src="silksong.avif" alt="Hollow Knight: Silksong game cover art - hornet (a bug) holding a nail">
+            <div class="text-center mt-2">Hollow Knight: Silksong</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="ghost-of-yotei">
+            <img src="ghost-of-yotei.avif" alt="ghost of yotei game cover art - a mysterious figure riding a horse standing on a ledge looking at a mountain in a foggy landscape">
+            <div class="text-center mt-2">Ghost of Yotei</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="monster-hunter-wilds">
+            <img src="MHW.webp" alt="Monster Hunter Wilds game cover art - hunter on a dinosaur-like creature looking into the distance">
+            <div class="text-center mt-2">Monster Hunter Wilds</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="battlefield-6">
+            <img src="Battlefield6.webp" alt="Battlefield 6 game cover art - a group of soldier in combat holding weapons">
+            <div class="text-center mt-2">Battlefield 6</div>
+          </button>
+
+          <button class="card p-0 text-start" data-game="split-fiction">
+            <img src="split-fiction.webp" alt="split fiction game cover art - two characters jumping into different worlds">
+            <div class="text-center mt-2">Split Fiction</div>
+          </button>
+        </div>
+        <button class="arrow-btn right" aria-label="Scroll right">&#8250;</button>
+      </div>
+
+      <!-- Game Detail Modal -->
+      <div class="modal fade" id="GameModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content" style="background:#004B66; border:1px solid #00AEEF;">
+            <div class="modal-header">
+              <h5 class="modal-title" id="GameTitle">Game title</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+              <!-- Flex layout as text was often going under the image -->
+              <div class="game-details d-flex flex-row gap-3 align-items-start flex-wrap">
+                <img
+                  id="GameCover"
+                  src="hades2.webp"
+                  alt=""
+                  class="rounded"
+                  style="width:200px;height:260px;object-fit:cover;flex-shrink:0;"
+                >
+                <div class="flex-grow-1">
+                  <p id="GameBlurb" class="mb-3" style="line-height:1.5;"></p>
+                  <ul class="list-unstyled mb-2">
+                    <li><strong>Critic score:</strong> <span id="GameScore">—</span></li>
+                    <li><strong>User rating:</strong> <span id="GameRating">—</span></li>
+                    <li><strong>Platforms:</strong> <span id="GamePlatform">—</span></li>
+                    <li><strong>Release:</strong> <span id="GameRelease">—</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <hr class="my-3">
+              <h2 class="mb-2 text-info">Top Reviews</h2>
+              <div id="GameReviews" class="d-grid gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="java.js" defer></script>
+  </body>
+</html>

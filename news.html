@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkpoint – News</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+
+  /* Cards: grid so image = full height */
+  .news-card {
+    display:grid; grid-template-columns:40% 1fr; align-items:stretch;
+    background:#004B66; border:1px solid #00AEEF; border-radius:10px;
+    overflow:hidden; margin-bottom:1.5rem; text-decoration:none; color:#EAEAEA;
+    transition:background-color .3s ease;
+  }
+  .news-card:hover { background:#00364a; }
+
+  .news-card img {
+    width:100%; height:100%; object-fit:cover;
+    border-right:1px solid #007ea7; display:block;
+  }
+
+  .news-card-content {
+    padding:1rem; display:flex; flex-direction:column; justify-content:flex-start; gap:.5rem; min-width:0;
+  }
+  .news-card-content h2 { margin:0; font-size:1.6rem; font-weight:600; color:#fff; }
+
+  /* 4-line clamp with ellipsis */
+  .news-card-content p {
+    margin:0; font-size:1rem; line-height:1.6; color:#d6e2e8;
+    display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical;
+    overflow:hidden; text-overflow:ellipsis;
+  }
+
+  @media (max-width:768px) {
+    .news-card { grid-template-columns:1fr; }
+    .news-card img {
+      height:220px; border-right:none; border-bottom:1px solid #007ea7;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top-of-header">
+        <div class="name">
+          <img src="logo.png" alt="Checkpoint logo - a shield with a checkmark in the center">
+          <span>Checkpoint</span>
+        </div>
+        <button id="login" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">Login </button>
+      </div>
+
+      <!-- Responsive navigation, burger menu + dropdown -->
+      <nav class="NavBar" aria-label="Primary">
+        <button class="burger" id="navToggle" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="burger-bars" aria-hidden="true"></span>
+        </button>
+
+        <div class="nav-links" id="navMenu">
+          <a href="reviews.html">Home</a>
+
+          <div class="nav-item games-item">
+            <!-- Mobile version of dropdown -->
+            <div class="mobile-only">
+              <a class="nav-link" href="browse.html">Games</a>
+              <div class="genre-list">
+                <a href="action.html">Xbox</a>
+                <a href="rpg.html">PS5</a>
+                <a href="shooter.html">PC</a>
+              </div>
+            </div>
+
+            <!-- Desktop dropdown uses Bootstrap and ARIA so keyboard users can operate it -->
+            <div class="dropdown desktop-only">
+              <a class="nav-link dropdown-toggle" href="#" id="gamesDropdown" role="button"
+                 data-bs-toggle="dropdown" aria-expanded="false"
+                 style="color:#fff; font-weight:bold; font-size:20px; text-decoration:none;">
+                Games
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="gamesDropdown">
+                <li><a class="dropdown-item" href="browse.html">Browse</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="action.html">Xbox</a></li>
+                <li><a class="dropdown-item" href="rpg.html">PS5</a></li>
+                <li><a class="dropdown-item" href="shooter.html">PC</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <input type="text" id="search" placeholder="Search...">
+      </nav>
+    </div>
+  </header>
+
+  <main class="container news-section">
+    <h1>Latest News</h1>
+
+    <a href="https://gamerant.com/no-mans-sky-update-today-october-2025-patch-notes/" class="news-card">
+      <img src="NMS.png" alt="No Mans Sky game cover art">
+      <div class="news-card-content">
+        <h2>No Man's Sky Releases Major New Update for October 2025</h2>
+        <p>No Man's Sky's latest major content update, dubbed "Breach," is out now. 
+            While Hello Games' procedurally generated space survival title got off to a disappointing start back in 2016, 
+            it has continued to grow and change over the nine years since to become a hit among fans.</p>
+      </div>
+    </a>
+
+    <a href="https://gamerant.com/ps5-new-update-october-2025-patch-notes/" class="news-card">
+      <img src="PS5.avif" alt="ps5 and controller Image">
+      <div class="news-card-content">
+        <h2>PS5 Gets Another New System Update for October 2025</h2>
+        <p>Sony has officially begun rolling out yet another system software update for the PlayStation 5, 
+            the latest firmware patch appears to include a handy new feature that allows players 
+            to check the serial number of the console and controller via the system settings.</p>
+      </div>
+    </a>
+
+    <a href="https://gamerant.com/palworld-mobile-version-reveal-november-2025/" class="news-card">
+      <img src="Palworld.avif" alt="Palword cover art on a mobile phone">
+      <div class="news-card-content">
+        <h2>Palworld Mobile Version Set for Official Reveal Soon</h2>
+        <p>Fans of Palworld eager for news on its mobile version should mark November 13 on their calendars, 
+            as that's when Krafton will reveal its gameplay for the first time. Since its announcement in 2024, 
+            the mobile version of Palworld has been a hot topic in the community, 
+            with many speculating about what the port will look like.</p>
+      </div>
+    </a>
+
+    <a href="https://gamerant.com/call-of-duty-black-ops-7-dexterity-change-explained/" class="news-card">
+      <img src="COD.avif" alt="Call of duty in game shot">
+      <div class="news-card-content">
+        <h2>Call of Duty: Black Ops 7 Reveals Highly Requested Perk Change</h2>
+        <p>Call of Duty: Black Ops 7 developer Treyarch Studios has responded to player requests 
+            and revealed that it has implemented a major change to the Dexterity Perk. 
+            After fans got to go hands-on with Call of Duty: Black Ops 7 earlier this month,
+             one of the biggest requests was that Treyarch Studios make certain features
+              from the Dexterity Perk part of the default movement system. 
+            The studio has now responded to players in a new development update
+             and outlined its plans for the game's launch on November 14.</p>
+      </div>
+    </a>
+  </main>
+
+  <script src="java.js" defer></script>
+</body>
+</html>
